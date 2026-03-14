@@ -1,0 +1,14 @@
+.gitignore
+.npmignore
+node_modules/
+coverage/
+docs/
+src/
+*.test.ts
+*.ts
+!*.d.ts
+tsconfig.json
+jest.config.js
+mail-storage/
+*.eml
+config.yaml

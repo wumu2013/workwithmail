@@ -1,40 +1,45 @@
 # WorkWithMail
 
-为 AI Agent 设计的邮件管理工具，通过文件系统访问邮件。
+Mail management tool for AI Agents - access emails via filesystem.
 
-## 功能
+## Features
 
-- 📥 **邮件同步** - 从 IMAP 服务器增量同步邮件到本地 Markdown 文件
-- 🔍 **邮件检索** - 按发件人、主题、日期搜索邮件
-- 📤 **邮件发送** - 通过 CLI 参数发送邮件
-- ⏰ **定时同步** - 支持后台定时同步
-- 📖 **可读性** - 邮件保存为 Markdown 格式，Base64 自动解码
+- 📥 **Mail Sync** - Incrementally sync emails from IMAP server to local Markdown files
+- 🔍 **Mail Search** - Search emails by sender, subject, date
+- 📤 **Send Email** - Send emails via CLI arguments
+- ⏰ **Scheduled Sync** - Background periodic sync
+- 📖 **Readable** - Emails saved as Markdown with Base64 auto-decoded
 
-## 快速开始
+## Quick Start
 
-### 1. 安装
+### 1. Install
 
 ```bash
-npm install
-npm run build
+npm install -g workwithmail
 ```
 
-### 2. 配置
+Or use directly:
 
-复制配置模板并编辑：
+```bash
+npx workwithmail
+```
+
+### 2. Config
+
+Copy the config template and edit:
 
 ```bash
 cp config.yaml.example config.yaml
 ```
 
-编辑 `config.yaml`，填入邮箱信息：
+Edit `config.yaml` with your email credentials:
 
 ```yaml
 imap:
   host: imap.qq.com
   port: 993
   user: your-email@qq.com
-  password: your-authorization-code  # QQ邮箱需使用授权码
+  password: your-authorization-code
   tls: true
   folder: INBOX
 
@@ -49,30 +54,30 @@ storage:
   path: ./mail-storage
 ```
 
-### 3. 使用
+### 3. Usage
 
 ```bash
-# 同步邮件
-node dist/index.js sync
+# Sync emails
+workwithmail sync
 
-# 搜索邮件
-node dist/index.js search --from "xxx@.com"
-node dist/index.js search --subject "订单"
-node dist/index.js search --since "2024-01-01"
+# Search emails
+workwithmail search --from "xxx@.com"
+workwithmail search --subject "order"
+workwithmail search --since "2024-01-01"
 
-# 发送邮件
-node dist/index.js send --to "xxx@.com" --subject "主题" --body "内容"
+# Send email
+workwithmail send --to "xxx@.com" --subject "subject" --body "content"
 
-# 查看状态
-node dist/index.js status
+# Check status
+workwithmail status
 
-# 定时同步（后台运行）
-node dist/index.js sync --daemon --interval 5m
+# Daemon mode (periodic sync)
+workwithmail sync --daemon --interval 5m
 ```
 
-## Agent 文件接口
+## Agent File Interface
 
-Agent 可以通过文件系统管理邮件，存储结构如下：
+Agents can manage emails via filesystem. Storage structure:
 
 ```
 mail-storage/
@@ -80,94 +85,94 @@ mail-storage/
 │   ├── 2026/
 │   │   └── 03/
 │   │       └── 14/
-│   │           ├── 1_欢迎订阅.md
-│   │           └── 2_订单确认.md
-├── index.json      # 邮件索引
-├── state.json      # 同步状态
-└── config.yaml     # 配置
+│   │           ├── 1_welcome.md
+│   │           └── 2_order_confirm.md
+├── index.json      # Email index
+├── state.json      # Sync state
+└── config.yaml     # Configuration
 ```
 
-### Agent 使用示例
+### Agent Usage Examples
 
-#### 1. 读取邮件列表
+#### 1. Read Email List
 
 ```bash
-# 查看所有邮件
+# View all emails
 cat mail-storage/index.json
 
-# 搜索特定邮件
-node dist/index.js search --from "customer@shop.com" --limit 10
+# Search specific emails
+workwithmail search --from "customer@shop.com" --limit 10
 ```
 
-#### 2. 读取邮件内容
+#### 2. Read Email Content
 
 ```bash
-# 直接读取 Markdown 文件
-cat mail-storage/inbox/2026/03/14/1_欢迎订阅.md
+# Read Markdown file directly
+cat mail-storage/inbox/2026/03/14/1_welcome.md
 
-# 内容示例：
+# Content example:
 # ---
 # uid: 1
 # from: "Sender" <sender@example.com>
 # to: me@example.com
-# subject: 欢迎订阅
+# subject: Welcome
 # date: 2026-03-14T10:30:00.000Z
 # ---
 #
-# 您好，感谢您的订阅！
+# Hello, thanks for subscribing!
 ```
 
-#### 3. 发送邮件
+#### 3. Send Email
 
 ```bash
-# 发送简单邮件
-node dist/index.js send \
+# Send simple email
+workwithmail send \
   --to "recipient@example.com" \
   --subject "Hello" \
   --body "Hello World"
 
-# 从文件读取内容发送
-node dist/index.js send \
+# Send from file
+workwithmail send \
   --to "recipient@example.com" \
   --subject "Report" \
   --file /path/to/body.txt
 ```
 
-#### 4. 检查同步状态
+#### 4. Check Sync Status
 
 ```bash
-node dist/index.js status
-# 输出：
+workwithmail status
+# Output:
 # Sync Status:
 #   Storage Path: ./mail-storage
 #   Total Emails: 197
 #   Last Sync: 2026-03-14T02:54:38.792Z
 ```
 
-## CLI 命令
+## CLI Commands
 
-| 命令 | 说明 | 示例 |
-|------|------|------|
-| `sync` | 同步邮件 | `mail sync` |
-| `sync --daemon` | 后台定时同步 | `mail sync --daemon --interval 5m` |
-| `search` | 搜索邮件 | `mail search --from "xxx@.com"` |
-| `send` | 发送邮件 | `mail send --to "x@.com" --subject "test" --body "hi"` |
-| `status` | 查看状态 | `mail status` |
+| Command | Description | Example |
+|---------|-------------|---------|
+| `sync` | Sync emails | `workwithmail sync` |
+| `sync --daemon` | Background sync | `workwithmail sync --daemon --interval 5m` |
+| `search` | Search emails | `workwithmail search --from "xxx@.com"` |
+| `send` | Send email | `workwithmail send --to "x@.com" --subject "test" --body "hi"` |
+| `status` | Check status | `workwithmail status` |
 
-## 环境变量
+## Environment Variables
 
-| 变量 | 说明 |
-|------|------|
-| `IMAP_HOST` | IMAP 服务器 |
-| `IMAP_USER` | IMAP 用户名 |
-| `IMAP_PASSWORD` | IMAP 密码 |
-| `SMTP_HOST` | SMTP 服务器 |
-| `SMTP_USER` | SMTP 用户名 |
-| `SMTP_PASSWORD` | SMTP 密码 |
-| `STORAGE_PATH` | 存储路径 |
+| Variable | Description |
+|----------|-------------|
+| `IMAP_HOST` | IMAP server |
+| `IMAP_USER` | IMAP username |
+| `IMAP_PASSWORD` | IMAP password |
+| `SMTP_HOST` | SMTP server |
+| `SMTP_USER` | SMTP username |
+| `SMTP_PASSWORD` | SMTP password |
+| `STORAGE_PATH` | Storage path |
 
-## 注意事项
+## Notes
 
-- 使用**授权码**而非登录密码
-- 首次运行会同步全部历史邮件
-- 后续运行只同步新邮件（增量同步）
+- Use **authorization code** instead of login password
+- First run will sync all historical emails
+- Subsequent runs only sync new emails (incremental sync)
