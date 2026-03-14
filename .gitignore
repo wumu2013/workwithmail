@@ -1,0 +1,7 @@
+node_modules/
+dist/
+mail-storage/
+*.log
+.DS_Store
+*.eml
+config.yaml

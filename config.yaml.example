@@ -1,0 +1,21 @@
+imap:
+  host: imap.example.com
+  port: 993
+  user: your-email@example.com
+  password: your-password-or-app-token
+  tls: true
+  folder: INBOX
+
+smtp:
+  host: smtp.example.com
+  port: 465
+  user: your-email@example.com
+  password: your-password-or-app-token
+  tls: true
+
+storage:
+  path: ./mail-storage
+
+sync:
+  interval: 300000
+  enabled: true

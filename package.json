@@ -1,0 +1,50 @@
+{
+  "name": "workwithmail",
+  "version": "1.0.0",
+  "description": "CLI mail tool for AI Agent - sync, search, and send emails via filesystem",
+  "main": "dist/index.js",
+  "bin": {
+    "mail": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js --external:imap --external:nodemailer --external:js-yaml --external:yargs --format=cjs",
+    "postbuild": "sed -i '1s/^/#!\\/usr\\/bin\\/env node\\n/' dist/index.js",
+    "dev": "esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js --external:imap --external:nodemailer --external:js-yaml --external:yargs --format=cjs --watch",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mail",
+    "imap",
+    "smtp",
+    "cli",
+    "agent",
+    "email",
+    "sync"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.1",
+    "imap": "^0.8.19",
+    "js-yaml": "^4.1.1",
+    "mailparser": "^3.6.9",
+    "nodemailer": "^6.9.8",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/imap": "^0.8.40",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "^20.11.5",
+    "@types/nodemailer": "^6.4.14",
+    "@types/yargs": "^17.0.32",
+    "esbuild": "^0.27.4",
+    "typescript": "^5.3.3"
+  }
+}
+}
